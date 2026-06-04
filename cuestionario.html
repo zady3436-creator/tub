@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cuestionario sobre la Tuberculosis</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:'Poppins',sans-serif;
+
+background:
+linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
+url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1600');
+
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+
+padding:40px;
+
+color:white;
+}
+
+.contenedor{
+
+max-width:1200px;
+
+margin:auto;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(12px);
+
+padding:50px;
+
+border-radius:30px;
+
+box-shadow:0 10px 40px rgba(0,0,0,.5);
+
+animation:entrada 1.5s ease;
+}
+
+h1{
+
+text-align:center;
+
+font-size:60px;
+
+font-family:'Cinzel',serif;
+
+color:#22c55e;
+
+margin-bottom:35px;
+}
+
+.pregunta{
+
+background:rgba(255,255,255,.08);
+
+padding:20px;
+
+border-left:6px solid #22c55e;
+
+border-radius:15px;
+
+margin-bottom:20px;
+
+animation:aparecer .8s ease forwards;
+
+opacity:0;
+
+transition:.4s;
+}
+
+.pregunta:hover{
+
+transform:translateX(10px);
+
+background:rgba(255,255,255,.15);
+}
+
+.pregunta h3{
+
+color:#38bdf8;
+
+margin-bottom:15px;
+}
+
+label{
+
+display:block;
+
+padding:8px;
+
+cursor:pointer;
+
+transition:.3s;
+}
+
+label:hover{
+
+color:#22c55e;
+
+transform:translateX(5px);
+}
+
+input[type="radio"]{
+
+margin-right:10px;
+
+accent-color:#22c55e;
+}
+
+button{
+
+display:block;
+
+margin:35px auto;
+
+padding:18px 40px;
+
+border:none;
+
+border-radius:50px;
+
+font-size:20px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+background:linear-gradient(45deg,#22c55e,#0ea5e9);
+
+color:white;
+
+transition:.5s;
+}
+
+button:hover{
+
+transform:scale(1.08);
+
+box-shadow:0 10px 30px rgba(34,197,94,.5);
+}
+
+#resultado{
+
+text-align:center;
+
+font-size:32px;
+
+font-family:'Cinzel',serif;
+
+color:#22c55e;
+
+margin-top:30px;
+}
+
+.botones{
+
+display:flex;
+
+justify-content:center;
+
+flex-wrap:wrap;
+
+gap:15px;
+
+margin-top:40px;
+}
+
+.btn{
+
+text-decoration:none;
+
+padding:15px 35px;
+
+border-radius:40px;
+
+font-weight:bold;
+
+background:linear-gradient(45deg,#22c55e,#0ea5e9);
+
+color:white;
+
+transition:.5s;
+}
+
+.btn:hover{
+
+transform:translateY(-5px) scale(1.08);
+}
+
+.fuentes{
+
+margin-top:50px;
+
+padding-top:20px;
+
+border-top:2px solid rgba(255,255,255,.2);
+}
+
+@keyframes entrada{
+
+from{
+opacity:0;
+transform:translateY(50px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+@keyframes aparecer{
+
+from{
+opacity:0;
+transform:translateX(-50px);
+}
+
+to{
+opacity:1;
+transform:translateX(0);
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>Cuestionario sobre la Tuberculosis</h1>
+
+<form id="quiz">
+
+<div id="preguntas"></div>
+
+<button type="button" onclick="calificar()">
+Calificar Cuestionario
+</button>
+
+</form>
+
+<h2 id="resultado"></h2>
+
+<div class="botones">
+
+<a href="index.html" class="btn">Inicio</a>
+
+<a href="que-es.html" class="btn">¿Qué es?</a>
+
+<a href="estadisticas.html" class="btn">Estadísticas</a>
+
+<a href="videos.html" class="btn">Videos</a>
+
+</div>
+
+<div class="fuentes">
+
+<h3>Fuentes de información</h3>
+
+<p>
+OMS, OPS, Secretaría de Salud y CDC.
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const preguntas=[
+
+{pregunta:"1. ¿Qué bacteria causa la tuberculosis?",opciones:["Mycobacterium tuberculosis","Salmonella","E. coli"],correcta:"Mycobacterium tuberculosis"},
+
+{pregunta:"2. ¿Qué órgano afecta principalmente?",opciones:["Pulmones","Corazón","Hígado"],correcta:"Pulmones"},
+
+{pregunta:"3. ¿Cómo se transmite?",opciones:["Por el aire","Por alimentos","Por agua"],correcta:"Por el aire"},
+
+{pregunta:"4. ¿La tos persistente es un síntoma?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+
+{pregunta:"5. ¿La fiebre puede ser un síntoma?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+
+{pregunta:"6. ¿Puede prevenirse con detección temprana?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+
+{pregunta:"7. ¿Tiene tratamiento?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+
+{pregunta:"8. ¿Debe completarse el tratamiento médico?",opciones:["Sí","No","Solo a veces"],correcta:"Sí"},
+
+{pregunta:"9. ¿La ventilación ayuda a prevenir contagios?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+
+{pregunta:"10. ¿Puede causar pérdida de peso?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+
+{pregunta:"11. ¿La tuberculosis es contagiosa?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+
+{pregunta:"12. ¿El cansancio puede ser un síntoma?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+
+{pregunta:"13. ¿La tuberculosis solo afecta a adultos?",opciones:["Sí","No","Solo adultos"],correcta:"No"},
+
+{pregunta:"14. ¿Puede afectar otras partes del cuerpo además de los pulmones?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+
+{pregunta:"15. ¿El 24 de marzo es el Día Mundial de la Tuberculosis?",opciones:["Sí","No","15 de abril"],correcta:"Sí"},
+
+{pregunta:"16. ¿La higiene respiratoria ayuda a prevenirla?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+
+{pregunta:"17. ¿Es importante acudir al médico ante síntomas persistentes?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+
+{pregunta:"18. ¿La educación sanitaria ayuda a prevenir enfermedades?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+
+{pregunta:"19. ¿La tuberculosis sigue siendo un problema de salud mundial?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+
+{pregunta:"20. ¿La prevención y el tratamiento salvan vidas?",opciones:["Sí","No","Nunca"],correcta:"Sí"}
+
+];
+
+const contenedor=document.getElementById("preguntas");
+
+preguntas.forEach((p,i)=>{
+
+let html=`
+<div class="pregunta" style="animation-delay:${i*0.1}s">
+<h3>${p.pregunta}</h3>
+`;
+
+p.opciones.forEach(op=>{
+
+html+=`
+<label>
+<input type="radio" name="p${i}" value="${op}">
+${op}
+</label>
+`;
+
+});
+
+html+="</div>";
+
+contenedor.innerHTML+=html;
+
+});
+
+function calificar(){
+
+let puntos=0;
+
+preguntas.forEach((p,i)=>{
+
+const r=document.querySelector(`input[name="p${i}"]:checked`);
+
+if(r && r.value===p.correcta){
+puntos++;
+}
+
+});
+
+let mensaje="";
+
+if(puntos>=18){
+mensaje="🏆 Excelente. Dominas muy bien el tema de la tuberculosis.";
+}
+else if(puntos>=14){
+mensaje="👏 Muy buen resultado. Tienes un gran conocimiento.";
+}
+else if(puntos>=10){
+mensaje="📘 Buen intento. Puedes repasar algunos conceptos.";
+}
+else{
+mensaje="📚 Te recomendamos revisar nuevamente la información del proyecto.";
+}
+
+document.getElementById("resultado").innerHTML=
+`Puntuación: ${puntos}/20 <br><br> ${mensaje}`;
+
+}
+
+</script>
+
+</body>
+</html>

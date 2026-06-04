@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Videos Informativos sobre la Tuberculosis</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:'Poppins',sans-serif;
+
+background:
+linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
+url('https://images.unsplash.com/photo-1584515933487-779824d29309?w=1600');
+
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+
+padding:40px;
+
+color:white;
+}
+
+.contenedor{
+
+max-width:1400px;
+
+margin:auto;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(12px);
+
+padding:50px;
+
+border-radius:30px;
+
+box-shadow:0 10px 40px rgba(0,0,0,.5);
+
+animation:entrada 1.5s ease;
+}
+
+h1{
+
+text-align:center;
+
+font-size:60px;
+
+font-family:'Cinzel',serif;
+
+color:#22c55e;
+
+margin-bottom:25px;
+}
+
+.descripcion{
+
+text-align:center;
+
+font-size:20px;
+
+line-height:1.8;
+
+margin-bottom:40px;
+
+color:#f1f5f9;
+}
+
+.videos{
+
+display:flex;
+
+justify-content:center;
+
+flex-wrap:wrap;
+
+gap:30px;
+}
+
+.video{
+
+background:rgba(255,255,255,.08);
+
+padding:20px;
+
+border-radius:25px;
+
+max-width:600px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+
+transition:.5s;
+}
+
+.video:hover{
+
+transform:translateY(-10px) scale(1.03);
+}
+
+.video h2{
+
+text-align:center;
+
+color:#38bdf8;
+
+margin-bottom:15px;
+}
+
+.video p{
+
+margin-top:15px;
+
+line-height:1.8;
+
+text-align:center;
+}
+
+iframe{
+
+width:100%;
+
+height:315px;
+
+border:none;
+
+border-radius:20px;
+}
+
+.botones{
+
+display:flex;
+
+justify-content:center;
+
+flex-wrap:wrap;
+
+gap:15px;
+
+margin-top:40px;
+}
+
+.btn{
+
+text-decoration:none;
+
+padding:15px 35px;
+
+border-radius:40px;
+
+font-weight:bold;
+
+background:linear-gradient(45deg,#22c55e,#0ea5e9);
+
+color:white;
+
+transition:.5s;
+}
+
+.btn:hover{
+
+transform:translateY(-5px) scale(1.08);
+
+box-shadow:0 10px 25px rgba(34,197,94,.5);
+}
+
+.fuentes{
+
+margin-top:50px;
+
+border-top:2px solid rgba(255,255,255,.2);
+
+padding-top:20px;
+}
+
+.fuentes h3{
+
+color:#22c55e;
+
+margin-bottom:15px;
+}
+
+.fuentes a{
+
+display:block;
+
+color:#93c5fd;
+
+margin-bottom:10px;
+
+text-decoration:none;
+}
+
+@keyframes entrada{
+
+from{
+opacity:0;
+transform:translateY(50px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+@media(max-width:768px){
+
+h1{
+font-size:40px;
+}
+
+iframe{
+height:220px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>Videos Informativos sobre la Tuberculosis</h1>
+
+<p class="descripcion">
+
+Los siguientes videos explican qué es la tuberculosis, cómo se transmite,
+sus síntomas, formas de prevención y la importancia del tratamiento oportuno.
+
+</p>
+
+<div class="videos">
+
+<div class="video">
+
+<h2>¿Qué es la Tuberculosis?</h2>
+
+<iframe
+src="https://www.youtube.com/embed/GF4zA0m8xwQ"
+allowfullscreen>
+</iframe>
+
+<p>
+
+Video educativo que explica de manera sencilla qué es la tuberculosis,
+sus síntomas principales y cómo afecta al organismo.
+
+</p>
+
+</div>
+
+<div class="video">
+
+<h2>Prevención y Tratamiento</h2>
+
+<iframe
+src="https://www.youtube.com/embed/Y9mVq6A3YkQ"
+allowfullscreen>
+</iframe>
+
+<p>
+
+Aprende cómo prevenir la tuberculosis,
+la importancia del diagnóstico temprano y el tratamiento adecuado.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="botones">
+
+<a href="index.html" class="btn">
+Inicio
+</a>
+
+<a href="que-es.html" class="btn">
+¿Qué es?
+</a>
+
+<a href="estadisticas.html" class="btn">
+Estadísticas
+</a>
+
+<a href="cuestionario.html" class="btn">
+Cuestionario
+</a>
+
+</div>
+
+<div class="fuentes">
+
+<h3>Fuentes de información</h3>
+
+<a href="https://www.who.int/es">OMS - Organización Mundial de la Salud</a>
+
+<a href="https://www.paho.org/es">OPS - Organización Panamericana de la Salud</a>
+
+<a href="https://www.gob.mx/salud">Secretaría de Salud de México</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
